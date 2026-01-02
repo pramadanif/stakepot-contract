@@ -1,0 +1,49 @@
+[package]
+name = "stakepot-contract"
+version = "0.1.0"
+edition = "2021"
+authors = ["StakePot Team"]
+description = "StakePot - No-Loss Prize Pool Smart Contract for Casper Network"
+
+[lib]
+name = "stakepot_contract"
+path = "src/lib.rs"
+
+[dependencies]
+odra = { version = "2.4.0", features = [], default-features = false }
+odra-modules = { version = "2.4.0", features = [], default-features = false }
+
+[dev-dependencies]
+odra-test = { version = "2.4.0", features = [], default-features = false }
+
+[build-dependencies]
+odra-build = { version = "2.4.0", features = [], default-features = false }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+odra-build = { version = "2.4.0", features = [], default-features = false }
+odra-cli = { version = "2.4.0", features = [], default-features = false }
+
+[features]
+default = []
+
+[[bin]]
+name = "stakepot_contract_build_contract"
+path = "bin/build.rs"
+test = false
+
+[[bin]]
+name = "stakepot_contract_build_schema"
+path = "bin/build_schema.rs"
+test = false
+
+[[bin]]
+name = "stakepot_contract_cli"
+path = "bin/cli.rs"
+test = false
+
+[profile.release]
+codegen-units = 1
+lto = true
+
+[profile.dev.package."*"]
+opt-level = 3

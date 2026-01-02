@@ -1,0 +1,5 @@
+last_updated = "2026-01-02T08:25:58Z"
+
+[[contracts]]
+name = "StakePot"
+package_hash = "hash-ad7cf89bbce2bf22800f531a8a5338ef3fa93938d3c7d47a6ed6286361b3ae6e"

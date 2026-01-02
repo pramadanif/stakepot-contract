@@ -1,0 +1,15 @@
+[project]
+name = "stakepot-contract"
+version = "0.1.0"
+
+[[contracts]]
+fqn = "stakepot_contract::StakePot"
+
+[network.testnet]
+chain-name = "casper-test"
+node-address = "http://65.21.27.247:7777/rpc"
+secret-key = "secret_key.pem"
+
+[network.mainnet]
+chain-name = "casper"
+node-address = "https://rpc.mainnet.casperlabs.io/rpc"
